@@ -15,7 +15,7 @@ export default function About() {
             <SectionHeading
               id="about-heading"
               eyebrow="01 / Tentang Saya"
-              title="Software Engineer yang berfokus pada backend development."
+              title="Fresh Graduate | Backend Developer"
             />
 
             <motion.div
