@@ -14,7 +14,7 @@ export default function Experience() {
           id="experience-heading"
           eyebrow="03 / Pengalaman"
           title="Magang backend dan asisten praktikum."
-          description="Dua semester magang di CoE Smart Tourism and Hospitality dan empat mata kuliah praktikum di Telkom University."
+          description="Dua semester magang di CoE Smart Tourism and Hospitality dan asisten praktikum empat mata kuliah di Telkom University."
           className="mb-12"
         />
 

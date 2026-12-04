@@ -6,7 +6,7 @@ export const EXPERIENCES = [
     period: "Agustus 2025 - Juli 2026",
     type: "Magang, 2 Semester",
     summary:
-      "Saya menulis sisi backend tiga website pariwisata yang memperoleh Hak Cipta.",
+      "Saya menulis sisi backend tiga website yang memperoleh Hak Cipta.",
     achievements: [
       "Mengembangkan sisi backend tiga website: Gunung Puntang, Kampung Odeon, dan RuteX.",
       "Memperoleh Hak Cipta untuk ketiga website tersebut.",

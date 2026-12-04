@@ -25,7 +25,7 @@ function ProjectActions({ githubUrl, demoUrl }) {
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-secondary hover:text-ink transition-colors"
         >
           <GitHubIcon className="w-4 h-4" />
-          <span>Kode Sumber</span>
+          <span>Github</span>
         </a>
       )}
       {demoUrl && (
