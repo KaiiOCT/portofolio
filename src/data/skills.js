@@ -1,14 +1,14 @@
 export const SKILL_CATEGORIES = [
   {
     id: "backend",
-    title: "Bahasa Pemrograman & Framework",
+    title: "Bahasa Pemrograman dan Framework",
     focus: "Pengembangan Web",
     description:
-      "Bahasa pemrograman dan framework backend yang digunakan dalam proyek magang, tugas akhir, perkuliahan, dan asistensi praktikum.",
+      "Bahasa dan framework yang saya pakai di proyek magang, tugas akhir, kuliah, dan praktikum.",
     items: [
-      { name: "PHP", context: "Native & Laravel" },
-      { name: "Laravel", context: "Web & Backend" },
-      { name: "Python", context: "Django & AI" },
+      { name: "PHP", context: "Native dan Laravel" },
+      { name: "Laravel", context: "Web dan Backend" },
+      { name: "Python", context: "Django dan AI" },
       { name: "Django", context: "Backend RuteX" },
       { name: "Java", context: "Algoritma" },
     ],
@@ -16,24 +16,24 @@ export const SKILL_CATEGORIES = [
   {
     id: "database",
     title: "Database",
-    focus: "Penyimpanan & Query",
+    focus: "Penyimpanan Data",
     description:
-      "Pengelolaan basis data relasional serta implementasi pencarian berbasis vektor semantik.",
+      "Basis data relasional dan pencarian berbasis vektor semantik.",
     items: [
-      { name: "MySQL", context: "Relasional & Query" },
+      { name: "MySQL", context: "Relasional dan Query" },
       { name: "PostgreSQL", context: "Relasional" },
       { name: "pgvector", context: "Semantic Search" },
     ],
   },
   {
     id: "integrations",
-    title: "Integrasi Pembayaran & AI",
+    title: "Integrasi Pembayaran dan AI",
     focus: "Layanan Eksternal",
     description:
-      "Integrasi payment gateway transaksi serta pemrosesan Large Language Model (LLM) untuk kebutuhan aplikasi.",
+      "Integrasi gerbang pembayaran dan model bahasa untuk kebutuhan aplikasi.",
     items: [
       { name: "Midtrans", context: "Payment Gateway" },
-      { name: "Gemini API", context: "LLM & Embedding" },
+      { name: "Gemini API", context: "LLM dan Embedding" },
       { name: "RAG", context: "Retrieval-Augmented Generation" },
       { name: "JSON Extraction", context: "Prompt Terstruktur" },
     ],
@@ -41,13 +41,13 @@ export const SKILL_CATEGORIES = [
   {
     id: "tools",
     title: "Perangkat Lunak Pengembangan",
-    focus: "Lingkungan Kerja",
+    focus: "Alat Kerja",
     description:
-      "Alat kontrol versi kode dan IDE utama yang digunakan sehari-hari dalam pengembangan perangkat lunak.",
+      "Alat kontrol versi dan editor kode yang saya pakai sehari-hari.",
     items: [
       { name: "Git", context: "Version Control" },
-      { name: "GitHub", context: "Repositori & Kolaborasi" },
-      { name: "Visual Studio Code", context: "Code Editor" },
+      { name: "GitHub", context: "Repositori Kode" },
+      { name: "Visual Studio Code", context: "Editor Kode" },
       { name: "IntelliJ IDEA", context: "Java IDE" },
     ],
   },

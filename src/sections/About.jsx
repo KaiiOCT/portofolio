@@ -15,7 +15,7 @@ export default function About() {
             <SectionHeading
               id="about-heading"
               eyebrow="01 / Tentang Saya"
-              title="Merancang sistem yang andal dari lapisan basis data hingga API."
+              title="Saya mengerjakan sisi server website: data, pencarian, pembayaran, dan chatbot."
             />
 
             <motion.div
@@ -43,7 +43,7 @@ export default function About() {
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                 Ringkasan Profil
               </span>
-              <span className="font-mono text-xs text-accent">CV Terverifikasi</span>
+              <span className="font-mono text-xs text-accent">Ringkasan dari CV</span>
             </div>
 
             <dl className="divide-y divide-line">

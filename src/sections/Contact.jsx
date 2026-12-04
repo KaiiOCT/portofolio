@@ -37,8 +37,8 @@ export default function Contact() {
             <SectionHeading
               id="contact-heading"
               eyebrow="06 / Kontak"
-              title="Mari membangun perangkat lunak yang andal bersama."
-              description="Lulusan D3 Rekayasa Perangkat Lunak Aplikasi Telkom University 2026 yang terbuka untuk peluang kerja di bidang pengembangan web dan backend."
+              title="Saya terbuka untuk posisi pengembangan web. Kirim email ke saya."
+              description="Lulusan D3 Rekayasa Perangkat Lunak Aplikasi Telkom University 2026."
             />
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

@@ -7,12 +7,9 @@ export default function Footer() {
     <footer className="border-t border-line bg-canvas">
       <div className="max-w-editorial mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="w-7 h-7 rounded bg-accent-soft border border-accent-border grid place-items-center font-mono text-[11px] font-semibold text-accent">
-            {PROFILE.initials}
-          </span>
           <div className="text-sm text-ink-muted">
             <span className="text-ink font-medium">{PROFILE.name}</span>
-            <span className="mx-2">&middot;</span>
+            <span className="mx-2">,</span>
             <span>&copy; 2026</span>
           </div>
         </div>

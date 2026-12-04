@@ -118,7 +118,7 @@ export default function Education() {
                         {item.title}
                       </h4>
                       <p className="text-xs text-ink-muted mt-0.5">
-                        {item.type} &middot; {item.issuer} ({item.year})
+                        {item.type}, {item.issuer} ({item.year})
                       </p>
                     </div>
 

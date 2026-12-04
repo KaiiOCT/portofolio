@@ -2,13 +2,13 @@ export const PROJECTS = [
   {
     id: "rutex",
     title: "RuteX",
-    subtitle: "Backend Developer · Tugas Akhir dan Proyek Magang",
-    category: "Tugas Akhir & Magang · Terdaftar HKI",
+    subtitle: "Backend Developer, Tugas Akhir dan Proyek Magang",
+    category: "Tugas Akhir dan Magang, Terdaftar HKI",
     featured: true,
     copyrightNo: "001480888",
     copyrightYear: "2026",
     summary:
-      "Platform rekomendasi destinasi wisata dan pembuatan itinerary otomatis berbasis chatbot Large Language Model (LLM) serta pencarian semantik.",
+      "Chatbot yang merekomendasikan destinasi wisata dan menyusun itinerary dari preferensi pengguna.",
     features: [
       "Mengembangkan fitur chatbot berbasis Large Language Model (LLM) dengan mengintegrasikan Gemini API.",
       "Mengimplementasikan konsep Retrieval-Augmented Generation (RAG), Vector Embedding, dan Semantic Search menggunakan Gemini Embedding dan PostgreSQL pgvector untuk merekomendasikan destinasi wisata berdasarkan relevansi semantik.",
@@ -23,13 +23,13 @@ export const PROJECTS = [
   {
     id: "kampung-odeon",
     title: "Kampung Odeon",
-    subtitle: "Backend Developer · Proyek Magang",
-    category: "Proyek Magang CoE · Terdaftar HKI",
+    subtitle: "Backend Developer, Proyek Magang",
+    category: "Proyek Magang CoE, Terdaftar HKI",
     featured: false,
     copyrightNo: "001392728",
     copyrightYear: "2026",
     summary:
-      "Website informasi dan promosi wisata untuk kawasan Odeon Kampung Naga Sukabumi yang dibangun selama program magang.",
+      "Website Kampung Odeon di Kampung Naga, Sukabumi. Saya membangun fitur berita, UMKM, dan paket wisata.",
     features: [
       "Membangun fitur pengelolaan data berita.",
       "Membangun fitur pengelolaan data UMKM.",
@@ -43,13 +43,13 @@ export const PROJECTS = [
   {
     id: "gunung-puntang",
     title: "Gunung Puntang",
-    subtitle: "Backend Developer · Proyek Magang",
-    category: "Proyek Magang CoE · Terdaftar HKI",
+    subtitle: "Backend Developer, Proyek Magang",
+    category: "Proyek Magang CoE, Terdaftar HKI",
     featured: false,
     copyrightNo: "001048569",
     copyrightYear: "2025",
     summary:
-      "Website informasi dan peta digital destinasi wisata Gunung Puntang yang berfokus pada pengelolaan serta pencarian titik lokasi.",
+      "Website informasi dan peta digital Gunung Puntang untuk mengelola serta mencari titik lokasi wisata.",
     features: [
       "Membangun fitur pengelolaan data Lokasi.",
       "Membangun fitur search Lokasi.",
@@ -62,13 +62,13 @@ export const PROJECTS = [
   {
     id: "white-wave",
     title: "White Wave",
-    subtitle: "Backend Developer · Matakuliah Pemrograman Berbasis Web 2",
+    subtitle: "Backend Developer, Matakuliah Pemrograman Berbasis Web 2",
     category: "Proyek Matakuliah",
     featured: false,
     copyrightNo: "",
     copyrightYear: "",
     summary:
-      "Aplikasi web layanan laundry dengan pengelolaan transaksi, pelaporan keuangan bulanan, serta integrasi pembayaran online.",
+      "Aplikasi laundry dengan laporan pendapatan kotor bulanan dan pembayaran lewat Midtrans.",
     features: [
       "Mengimplementasikan fitur pengelolaan data laundry dan search data.",
       "Mengembangkan laporan pendapatan kotor bulanan.",
@@ -82,13 +82,13 @@ export const PROJECTS = [
   {
     id: "wayange",
     title: "Wayange",
-    subtitle: "Backend Developer · Matakuliah Pemrograman Berbasis Web 1",
+    subtitle: "Backend Developer, Matakuliah Pemrograman Berbasis Web 1",
     category: "Proyek Matakuliah",
     featured: false,
     copyrightNo: "",
     copyrightYear: "",
     summary:
-      "Website katalog informasi budaya wayang dengan fitur manajemen data, pencarian, dan penyaringan kategori.",
+      "Website katalog wayang dengan pengelolaan data, pencarian, dan filter kategori.",
     features: [
       "Membangun fitur pengelolaan data Wayang.",
       "Membangun fitur search dan filter Wayang.",

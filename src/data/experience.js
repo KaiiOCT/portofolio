@@ -4,9 +4,9 @@ export const EXPERIENCES = [
     role: "Backend Developer Intern",
     organization: "Center of Excellence (CoE) Smart Tourism and Hospitality",
     period: "Agustus 2025 - Juli 2026",
-    type: "Magang · 2 Semester",
+    type: "Magang, 2 Semester",
     summary:
-      "Mengembangkan sisi backend tiga website pariwisata dan memperoleh Hak Cipta resmi untuk ketiganya.",
+      "Saya menulis sisi backend tiga website pariwisata yang memperoleh Hak Cipta.",
     achievements: [
       "Mengembangkan sisi backend tiga website: Gunung Puntang, Kampung Odeon, dan RuteX.",
       "Memperoleh Hak Cipta untuk ketiga website tersebut.",
@@ -20,7 +20,7 @@ export const EXPERIENCES = [
     period: "Oktober 2025 - Januari 2026",
     type: "Asisten Praktikum",
     summary:
-      "Membimbing mahasiswa mempelajari pengembangan aplikasi web berbasis framework Laravel dan basis data MySQL.",
+      "Saya membimbing mahasiswa membangun aplikasi web dengan Laravel dan MySQL.",
     achievements: [
       "Membimbing mahasiswa mempelajari pemrograman web dengan Framework Laravel dan MySQL.",
       "Membantu mahasiswa menemukan dan memperbaiki error saat sesi praktikum.",
@@ -34,7 +34,7 @@ export const EXPERIENCES = [
     period: "Oktober 2025 - Januari 2026",
     type: "Asisten Praktikum",
     summary:
-      "Mendampingi sesi praktikum basis data relasional menggunakan MySQL.",
+      "Saya mendampingi mahasiswa menulis query basis data pada MySQL.",
     achievements: [
       "Membimbing mahasiswa menulis query pada MySQL.",
     ],
@@ -47,7 +47,7 @@ export const EXPERIENCES = [
     period: "Februari 2025 - Mei 2025",
     type: "Asisten Praktikum",
     summary:
-      "Membimbing mahasiswa mempelajari dasar pemrograman web dengan PHP native dan MySQL.",
+      "Saya membimbing mahasiswa mempelajari dasar pemrograman web dengan PHP native dan MySQL.",
     achievements: [
       "Membimbing mahasiswa mempelajari pemrograman web dengan PHP native, HTML, CSS, dan MySQL.",
       "Membantu mahasiswa menemukan dan memperbaiki error saat sesi praktikum.",
@@ -61,7 +61,7 @@ export const EXPERIENCES = [
     period: "Oktober 2024 - Februari 2025",
     type: "Asisten Praktikum",
     summary:
-      "Membimbing mahasiswa memahami logika dan implementasi algoritma menggunakan bahasa Java.",
+      "Saya membimbing mahasiswa mempelajari implementasi algoritma dengan bahasa Java.",
     achievements: [
       "Membimbing mahasiswa mempelajari algoritma dengan bahasa Java.",
       "Membantu mahasiswa menemukan dan memperbaiki error saat sesi praktikum.",
@@ -73,9 +73,9 @@ export const EXPERIENCES = [
 export const EDUCATION = {
   institution: "Telkom University",
   degree: "D3 Rekayasa Perangkat Lunak Aplikasi",
-  degreeSubtitle: "Program Diploma 3 · Fakultas Ilmu Terapan",
+  degreeSubtitle: "Program Diploma 3",
   period: "Sep 2023 - Jul 2026",
-  gpa: "3.95 / 4.00",
+  gpa: "3,95 / 4,00",
   previousEducation: {
     institution: "SMAN 40 Jakarta Utara",
     program: "Jurusan MIPA",

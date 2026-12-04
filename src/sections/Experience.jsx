@@ -13,8 +13,8 @@ export default function Experience() {
         <SectionHeading
           id="experience-heading"
           eyebrow="03 / Pengalaman"
-          title="Pengalaman magang dan asisten praktikum."
-          description="Magang dua semester sebagai Backend Developer di CoE Smart Tourism and Hospitality serta asisten praktikum pada empat mata kuliah di Telkom University."
+          title="Magang backend dan asisten praktikum."
+          description="Dua semester magang di CoE Smart Tourism and Hospitality dan empat mata kuliah praktikum di Telkom University."
           className="mb-12"
         />
 

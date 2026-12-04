@@ -13,8 +13,8 @@ export default function Skills() {
         <SectionHeading
           id="skills-heading"
           eyebrow="02 / Keahlian Teknis"
-          title="Teknologi dikelompokkan berdasarkan lapisan pengembangan."
-          description="Gambaran jujur mengenai bahasa pemrograman, framework, basis data, integrasi layanan, dan perangkat yang saya gunakan dalam pengembangan backend."
+          title="Teknologi yang saya pakai di proyek magang, tugas akhir, dan praktikum."
+          description="Bahasa pemrograman, framework, basis data, integrasi layanan, dan alat kerja."
           className="mb-12"
         />
 

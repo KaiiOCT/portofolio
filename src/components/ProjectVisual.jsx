@@ -162,8 +162,8 @@ export default function ProjectVisual({ type }) {
         </div>
 
         <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted border-t border-line pt-2.5">
-          <span>Pengelolaan &amp; Search Laundry</span>
-          <span>PHP · MySQL</span>
+          <span>Pengelolaan dan Search Laundry</span>
+          <span>PHP, MySQL</span>
         </div>
       </div>
     );
@@ -201,7 +201,7 @@ export default function ProjectVisual({ type }) {
 
         <div className="flex items-center justify-between text-[11px] font-mono text-ink-muted border-t border-line pt-2.5">
           <span>Pengelolaan Data Wayang</span>
-          <span>PHP · MySQL</span>
+          <span>PHP, MySQL</span>
         </div>
       </div>
     );

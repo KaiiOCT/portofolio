@@ -13,8 +13,8 @@ export default function Projects() {
         <SectionHeading
           id="projects-heading"
           eyebrow="04 / Proyek"
-          title="Lima proyek pengembangan backend web dan AI."
-          description="Mencakup tiga proyek pariwisata dari program magang CoE & Tugas Akhir yang memperoleh Hak Cipta (RuteX, Kampung Odeon, Gunung Puntang) serta dua proyek perkuliahan (White Wave dan Wayange)."
+          title="Lima proyek: tiga dari magang dan tugas akhir, dua dari kuliah."
+          description="RuteX, Kampung Odeon, Gunung Puntang, White Wave, dan Wayange."
           className="mb-12"
         />
 

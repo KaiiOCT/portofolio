@@ -21,13 +21,10 @@ export default function Navbar({ theme, onToggleTheme }) {
       <div className="max-w-editorial mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <a
           href="#home"
-          className="inline-flex items-center gap-2.5 group focus-visible:rounded-md"
-          aria-label={`${PROFILE.name} — Beranda`}
+          className="inline-flex items-center group focus-visible:rounded-md"
+          aria-label={`${PROFILE.name}, Beranda`}
         >
-          <span className="w-8 h-8 rounded-md bg-accent-soft border border-accent-border grid place-items-center font-mono text-xs font-semibold text-accent transition-colors group-hover:bg-accent group-hover:text-on-accent">
-            {PROFILE.initials}
-          </span>
-          <span className="font-display font-semibold text-sm text-ink tracking-tight hidden sm:inline">
+          <span className="font-display font-semibold text-sm text-ink tracking-tight">
             {PROFILE.name}
           </span>
         </a>
