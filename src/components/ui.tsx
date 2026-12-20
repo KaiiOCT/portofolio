@@ -29,14 +29,14 @@ export function Tags({ items }: { items: string[] }) {
   )
 }
 
-export function ProjectCard({ src, className = '' }: { src: string; className?: string }) {
+export function ProjectCard({ src, name, onOpen }: { src: string; name: string; onOpen: () => void }) {
   return (
-    <a href="#projects" className={`project ${className}`}>
-      <img src={src} alt="Pratinjau proyek" loading="lazy" />
-      <span className="view-case">
-        Lihat Proyek <ArrowUpRight size={18} strokeWidth={1.5} />
+    <button type="button" className="project" onClick={onOpen} aria-label={`Lihat detail ${name}`}>
+      <img src={src} alt="" loading="lazy" />
+      <span className="view-case" aria-hidden>
+        Lihat Detail <ArrowUpRight size={18} strokeWidth={1.5} />
       </span>
-    </a>
+    </button>
   )
 }
 

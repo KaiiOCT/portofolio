@@ -84,8 +84,8 @@ export const services = {
   ],
 }
 
-// Section "Testimonials" dipakai untuk detail proyek.
-export const testimonials = {
+// Detail proyek untuk pop-up galeri, dicocokkan lewat gambar (avatar).
+export const projects = {
   reviews: [
     {
       name: 'RuteX',

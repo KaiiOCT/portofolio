@@ -7,7 +7,6 @@ import Gallery from './sections/Gallery'
 import About from './sections/About'
 import Process from './sections/Process'
 import Services from './sections/Services'
-import Testimonials from './sections/Testimonials'
 import Faq from './sections/Faq'
 import Footer from './sections/Footer'
 
@@ -19,7 +18,6 @@ createRoot(document.getElementById('root')!).render(
       <Gallery />
       <About />
       <Process />
-      <Testimonials />
       <Services />
       <Faq />
     </main>
