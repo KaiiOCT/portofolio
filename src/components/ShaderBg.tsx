@@ -71,7 +71,7 @@ export default function ShaderBg() {
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
-    io.observe(canvas)
+    io.observe(canvas.closest('section, footer') ?? canvas)
     if (!still) raf = requestAnimationFrame(loop)
     return () => {
       cancelAnimationFrame(raf)
