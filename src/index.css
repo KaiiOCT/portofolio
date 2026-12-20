@@ -96,8 +96,9 @@ hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
 .photo--wide { aspect-ratio: 849 / 503; height: auto; border-radius: 15px; }
 .photo--sticky { position: sticky; top: 100px; height: calc(100vh - 160px); max-height: 900px; }
 
-/* project card with glass "View Casestudy" bar */
-.project { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border-radius: 4px; }
+/* project card: screenshot with a small glass "Lihat Detail" pill */
+.project { position: relative; display: block; width: 100%; padding: 0; }
+.project__shot { position: relative; display: block; overflow: hidden; border-radius: 6px; }
 
 /* project detail pop-up */
 .modal {
@@ -108,22 +109,27 @@ hr { border: 0; border-top: 1px solid var(--line); width: 100%; }
 .modal::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(6px); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 .modal__body { display: flex; flex-direction: column; gap: 16px; padding: 16px 16px 32px; }
-.modal__shot { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 8px; }
+.modal__shot { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 8px; }
 .modal__text { font-size: 18px; line-height: 1.6; color: var(--muted); letter-spacing: 0; }
 .modal__close { position: absolute; top: 28px; right: 28px; }
 html:has(.modal[open]) { overflow: hidden; }
-.project img { width: 100%; aspect-ratio: 436 / 408; object-fit: cover; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1), filter 0.4s ease; }
+/* screenshots are ~2:1 browser captures: keep that ratio so nothing is cropped */
+.project img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1), filter 0.4s ease; }
 .project:hover img { transform: scale(1.04); }
 .view-case {
-  position: absolute;
-  left: 10px; right: 10px; bottom: 10px;
-  display: flex; justify-content: center; align-items: center; gap: 8px;
-  padding: 12px 20px;
+  position: absolute; top: 12px; right: 12px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 14px; font-size: 14px;
   border-radius: 40px;
   background: rgba(99, 99, 99, 0.3);
   backdrop-filter: blur(6px);
   box-shadow: 0 0 20px 4px rgba(92, 92, 92, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  opacity: 0; transition: opacity 0.25s ease;
 }
+.project:hover .view-case, .project:focus-visible .view-case { opacity: 1; }
+.project:focus-visible img { filter: none; }
+/* touch screens have no hover: keep the pill visible */
+@media (hover: none) { .view-case { opacity: 1; } }
 
 /* marquee */
 .marquee {
@@ -225,24 +231,40 @@ html:has(.modal[open]) { overflow: hidden; }
 .gallery {
   position: relative; z-index: 1; /* stays above the hero while it settles */
   padding: 10px 5px 100px; display: flex; flex-direction: column; gap: 60px;
+  overflow-x: clip; /* side cards of the carousel run past the screen edges */
 }
 /* opening: the cards start ~300px higher (plus the heading's height, set from Gallery.tsx) and ease down,
    fast first then a long soft settle; the heading fades in behind them once they have passed */
-.gallery__grid { animation: settle 2.8s cubic-bezier(.33, 1, .68, 1) both; }
 @keyframes settle { from { transform: translateY(calc(-340px - var(--head, 0px))); } }
 /* lines up with the panel headings below (panel padding minus the gallery's own 5px) */
 .gallery__head { padding: 60px 75px 0; animation: rise 1s cubic-bezier(.2, .7, .2, 1) .9s both; }
-/* like the reference: the middle card opens zoomed in (~1.4x) over its neighbours and shrinks into place */
-@media (min-width: 1200px) {
-  .gallery__grid > .project:nth-child(2) { z-index: 1; transform-origin: 50% 0; animation: zoom-out 2.8s cubic-bezier(.33, 1, .68, 1) both; }
+/* carousel: the active project large in the middle (--w % wide), its neighbours smaller and dimmed at the sides.
+   Each card gets --d (distance to the active card, -2..2) and --a (its absolute value) from Gallery.tsx. */
+.carousel {
+  --w: 58; position: relative; aspect-ratio: 200 / var(--w); touch-action: pan-y;
+  animation: settle 2.8s cubic-bezier(.33, 1, .68, 1) both;
 }
+.carousel > .project {
+  position: absolute; top: 0; left: 50%; width: calc(var(--w) * 1%);
+  transform: translateX(calc(-50% + var(--d) * (94% + 24px))) scale(calc(1 - var(--a) * 0.12));
+  opacity: calc(1 - var(--a) * 0.6); z-index: calc(2 - var(--a));
+  transition: transform 0.7s cubic-bezier(.33, 1, .68, 1), opacity 0.7s ease;
+}
+.carousel > .project:not(.is-active):hover { opacity: 0.7; }
+.carousel > .project[aria-hidden] { pointer-events: none; }
+.carousel > .project:not(.is-active) .view-case { display: none; }
+.carousel > .is-active img { filter: none; }
+/* opening, like the reference: the middle card starts zoomed in (~1.4x) and shrinks, its neighbours start
+   tucked in against it (partly behind it) and move out to their places */
+.carousel > .project:nth-child(1) .project__shot { transform-origin: 50% 0; animation: zoom-out 2.8s cubic-bezier(.33, 1, .68, 1) both; }
+.carousel > .project:nth-child(2) .project__shot { animation: from-side 2.8s cubic-bezier(.33, 1, .68, 1) both; --from: -30%; }
+.carousel > .project:nth-child(5) .project__shot { animation: from-side 2.8s cubic-bezier(.33, 1, .68, 1) both; --from: 30%; }
 @keyframes zoom-out { from { transform: translateY(-80px) scale(1.4); } }
-/* bento 3 + 2: six tracks, top cards span 2, bottom cards span 3 */
-.gallery__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-.gallery__grid > .project { grid-column: span 2; }
-.gallery__grid > .project:nth-child(n + 4) { grid-column: span 3; }
-.gallery__grid .project img { aspect-ratio: 16 / 10; object-position: top; }
-.gallery__grid > .project:nth-child(n + 4) img { aspect-ratio: 16 / 9; }
+@keyframes from-side { from { transform: translateX(var(--from)); } }
+.carousel__nav { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: -24px; }
+.dots { display: flex; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.25); transition: width 0.3s, background 0.3s; }
+.dot.is-active { width: 24px; background: #fff; }
 
 /* ---------- about ---------- */
 /* role + date on top, company below: columns stay aligned whatever the text length */
@@ -322,9 +344,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .panel { padding: 80px 40px; }
   .gallery__head { padding: 40px 35px 0; }
   .h-xxl { font-size: 72px; }
-  .gallery__grid { grid-template-columns: 1fr 1fr; }
-  .gallery__grid > .project, .gallery__grid > .project:nth-child(n + 4) { grid-column: span 1; }
-  .gallery__grid > .project:last-child { grid-column: 1 / -1; }
+  .carousel { --w: 70; }
   .photo--sticky { position: static; height: auto; aspect-ratio: 4 / 3; }
   .stack--sticky { position: static; }
   .split { grid-template-columns: 1fr; }
@@ -343,8 +363,7 @@ html:has(.modal[open]) { overflow: hidden; }
   .h-xl { font-size: 48px; }
   .h-md { font-size: 28px; }
   .body-xl { font-size: 20px; }
-  .gallery__grid { grid-template-columns: 1fr; }
-  .gallery__grid > .project:last-child { grid-column: auto; }
+  .carousel { --w: 84; }
   .grid-2 { grid-template-columns: 1fr; }
   .exp li { grid-template-columns: 1fr; }
   .exp li span:nth-child(3) { grid-row: auto; grid-column: 1; font-size: 14px; }

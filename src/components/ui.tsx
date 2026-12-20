@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 export function GlowButton({ href, children }: { href: string; children: ReactNode }) {
@@ -29,12 +29,29 @@ export function Tags({ items }: { items: string[] }) {
   )
 }
 
-export function ProjectCard({ src, name, onOpen }: { src: string; name: string; onOpen: () => void }) {
+export function ProjectCard({ src, label, onClick, className = '', style, hidden = false }: {
+  src: string
+  label: string
+  onClick: () => void
+  className?: string
+  style?: CSSProperties
+  hidden?: boolean
+}) {
   return (
-    <button type="button" className="project" onClick={onOpen} aria-label={`Lihat detail ${name}`}>
-      <img src={src} alt="" loading="lazy" />
-      <span className="view-case" aria-hidden>
-        Lihat Detail <ArrowUpRight size={18} strokeWidth={1.5} />
+    <button
+      type="button"
+      className={`project ${className}`}
+      style={style}
+      onClick={onClick}
+      aria-label={label}
+      aria-hidden={hidden || undefined}
+      tabIndex={hidden ? -1 : undefined}
+    >
+      <span className="project__shot">
+        <img src={src} alt="" loading="lazy" />
+        <span className="view-case" aria-hidden>
+          Lihat Detail <ArrowUpRight size={16} strokeWidth={1.5} />
+        </span>
       </span>
     </button>
   )
