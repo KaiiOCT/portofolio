@@ -1,16 +1,35 @@
+import { Fragment } from 'react'
 import ShaderBg from '../components/ShaderBg'
 import { Badge, GlowButton, Marquee } from '../components/ui'
 import { clientLogos } from '../data'
 
+const title = 'Halo, saya Faris Rizky Ramadhan'
+const lead =
+  'Lulusan D3 Rekayasa Perangkat Lunak Aplikasi Telkom University 2026 (IPK 3.95). Saya membangun backend website dengan Laravel, Django, MySQL, dan PostgreSQL, dan tiga di antaranya telah memperoleh Hak Cipta.'
+
+/** Word-by-word blur reveal: each word fades in, un-blurs and rises, one after another. */
+const Words = ({ text, start, step }: { text: string; start: number; step: number }) =>
+  text.split(' ').map((w, i) => (
+    <Fragment key={i}>
+      <span className="word" aria-hidden style={{ animationDelay: `${start + i * step}s` }}>
+        {w}
+      </span>{' '}
+    </Fragment>
+  ))
+
 export default function Hero() {
   return (
-    <section id="hero" className="hero">
+    <section id="home" className="hero">
       <ShaderBg />
       <div className="hero__inner">
         <Badge glass>Backend Developer · Laravel &amp; Django</Badge>
-        <h1 className="hero__title">Halo, saya Faris Rizky Ramadhan</h1>
+        <h1 className="hero__title">
+          <span className="sr-only">{title}</span>
+          <Words text={title} start={0.3} step={0.1} />
+        </h1>
         <p className="hero__lead">
-          Lulusan D3 Rekayasa Perangkat Lunak Aplikasi Telkom University 2026 (IPK 3.95). Saya membangun backend website dengan Laravel, Django, MySQL, dan PostgreSQL, dan tiga di antaranya telah memperoleh Hak Cipta.
+          <span className="sr-only">{lead}</span>
+          <Words text={lead} start={0.7} step={0.025} />
         </p>
         <div className="btn-row btn-row--center">
           <GlowButton href="#contact">Hubungi Saya</GlowButton>

@@ -5,19 +5,29 @@ import { contact, testimonials } from '../data'
 
 export default function Testimonials() {
   const track = useRef<HTMLDivElement>(null)
-  // n = scroll positions (one dot each): 3 cards visible on desktop, so 5 projects give 3 dots.
+  // Pages, not single cards: each dot shows the next set of visible cards (3 on desktop),
+  // the last page clamped to the end, so 5 projects give 2 dots: RuteX–Puntang, then Puntang–WhiteWave.
   const [pos, setPos] = useState({ i: 0, n: 1 })
-  const step = (t: HTMLElement) => {
+  const measure = (t: HTMLElement) => {
     const [a, b] = t.children as unknown as HTMLElement[]
-    return b ? b.offsetLeft - a.offsetLeft : t.clientWidth
+    const step = b ? b.offsetLeft - a.offsetLeft : t.clientWidth
+    const per = Math.max(1, Math.round(t.clientWidth / step)) // cards visible at once
+    const last = Math.round((t.scrollWidth - t.clientWidth) / step) // index of the last card that can start a view
+    return { step, per, last, n: Math.ceil(last / per) + 1 }
   }
   const sync = () => {
     const t = track.current
     if (!t) return
-    const s = step(t)
-    setPos({ i: Math.round(t.scrollLeft / s), n: Math.round((t.scrollWidth - t.clientWidth) / s) + 1 })
+    const { step, per, last, n } = measure(t)
+    const card = Math.round(t.scrollLeft / step)
+    setPos({ i: card >= last ? n - 1 : Math.round(card / per), n })
   }
-  const goTo = (i: number) => track.current?.scrollTo({ left: i * step(track.current), behavior: 'smooth' })
+  const goTo = (p: number) => {
+    const t = track.current
+    if (!t) return
+    const { step, per, last } = measure(t)
+    t.scrollTo({ left: Math.min(p * per, last) * step, behavior: 'smooth' })
+  }
 
   useEffect(() => {
     sync()
@@ -26,14 +36,14 @@ export default function Testimonials() {
   }, [])
 
   return (
-    <Panel id="testimonials">
+    <Panel id="projects">
       <div className="stack stack--head">
         <Badge>Proyek</Badge>
         <h2 className="h-xxl">Proyek</h2>
         <p className="body-xl">Proyek magang, tugas akhir, dan tugas mata kuliah yang saya kerjakan sebagai backend developer.</p>
         <div className="btn-row">
           <GlowButton href={contact.bookingUrl}>Hubungi Saya</GlowButton>
-          <GlowButton href="#services">Lihat Keahlian</GlowButton>
+          <GlowButton href="#skills">Lihat Keahlian</GlowButton>
         </div>
       </div>
 
@@ -55,7 +65,7 @@ export default function Testimonials() {
           </button>
           <div className="dots">
             {Array.from({ length: pos.n }, (_, i) => (
-              <button key={i} className={i === pos.i ? 'dot is-active' : 'dot'} aria-label={`Geser ke posisi ${i + 1}`} onClick={() => goTo(i)} />
+              <button key={i} className={i === pos.i ? 'dot is-active' : 'dot'} aria-label={`Halaman proyek ${i + 1}`} onClick={() => goTo(i)} />
             ))}
           </div>
           <button className="round-btn" aria-label="Proyek berikutnya" disabled={pos.i === pos.n - 1} onClick={() => goTo(pos.i + 1)}>

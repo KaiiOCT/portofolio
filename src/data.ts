@@ -9,9 +9,9 @@ const shots = {
 export const logo = '/logo.svg'
 
 export const nav = [
-  { label: 'Tentang', href: '#about-me' },
-  { label: 'Proyek', href: '#testimonials' },
-  { label: 'Keahlian', href: '#services' },
+  { label: 'Tentang', href: '#about' },
+  { label: 'Proyek', href: '#projects' },
+  { label: 'Keahlian', href: '#skills' },
   { label: 'Kontak', href: '#contact' },
 ]
 
@@ -19,11 +19,8 @@ export const clientLogos = ['laravel', 'django', 'php', 'python', 'java', 'mysql
   (n) => `/icons/${n}.svg`,
 )
 
-export const galleryColumns = [
-  [shots.puntang, shots.wayange],
-  [shots.rutex],
-  [shots.odeon, shots.whitewave],
-]
+// Bento: first 3 on the top row, last 2 wider on the bottom row.
+export const gallery = [shots.rutex, shots.odeon, shots.puntang, shots.wayange, shots.whitewave]
 
 export const about = {
   name: 'Faris',

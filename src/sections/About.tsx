@@ -3,7 +3,7 @@ import { about } from '../data'
 
 export default function About() {
   return (
-    <Panel id="about-me">
+    <Panel id="about">
       <div className="split">
         <div className="stack">
           <h2 className="h-xl">Kenalan dengan {about.name}</h2>

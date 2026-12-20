@@ -26,7 +26,7 @@ const Pills = ({ items }: { items: [LucideIcon, string][] }) =>
 
 export default function Services() {
   return (
-    <Panel id="services">
+    <Panel id="skills">
       <div className="stack stack--head">
         <Badge>Keahlian</Badge>
         <h2 className="h-xxl">Keahlian</h2>

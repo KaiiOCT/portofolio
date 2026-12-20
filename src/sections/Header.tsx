@@ -7,7 +7,7 @@ export default function Header() {
   return (
     <header className={open ? 'header is-open' : 'header'}>
       <div className="header__bar">
-        <a href="#hero" className="header__logo" aria-label="Beranda Faris Rizky Ramadhan">
+        <a href="#home" className="header__logo" aria-label="Beranda Faris Rizky Ramadhan">
           <img src={logo} alt="Faris Rizky R." width={180} height={28} />
         </a>
         <nav className="header__nav" aria-label="Main">

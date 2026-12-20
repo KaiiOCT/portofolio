@@ -37,9 +37,6 @@ export default function Footer() {
       </div>
       <div className="footer__bottom">
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <span>
-          <a href={contact.whatsapp} target="_blank" rel="noreferrer" className="text-link">WhatsApp +62-887-1204-141</a>
-        </span>
         <span>© 2026 Faris Rizky Ramadhan</span>
       </div>
     </footer>

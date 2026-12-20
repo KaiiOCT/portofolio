@@ -6,7 +6,7 @@ const icons = [Lightbulb, ListChecks, Rocket]
 
 export default function Process() {
   return (
-    <Panel id="process">
+    <Panel id="copyright">
       <div className="split split--top">
         <div className="stack stack--sticky">
           <Badge>Hak Kekayaan Intelektual</Badge>
