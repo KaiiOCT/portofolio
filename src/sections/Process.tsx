@@ -8,8 +8,7 @@ export default function Process() {
   return (
     <Panel id="process">
       <div className="split split--top">
-        <img className="photo photo--sticky" src={process.photo} alt="Tampilan website RuteX" loading="lazy" />
-        <div className="stack">
+        <div className="stack stack--sticky">
           <Badge>Hak Kekayaan Intelektual</Badge>
           <h2 className="h-xxl">Hak Cipta</h2>
           <p className="body-xl">Tiga website yang saya kembangkan backend-nya telah tercatat sebagai Hak Cipta Program Komputer.</p>
@@ -17,7 +16,8 @@ export default function Process() {
             <GlowButton href={contact.bookingUrl}>Hubungi Saya</GlowButton>
             <GlowButton href="#projects">Lihat Proyek</GlowButton>
           </div>
-          <hr />
+        </div>
+        <div className="stack">
           {process.steps.map((s, i) => {
             const Icon = icons[i]
             return (

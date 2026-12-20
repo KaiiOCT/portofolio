@@ -21,8 +21,8 @@ export const clientLogos = ['laravel', 'django', 'php', 'python', 'java', 'mysql
 
 export const galleryColumns = [
   [shots.puntang, shots.wayange],
-  [shots.rutex, shots.odeon, shots.whitewave],
-  [shots.odeon, shots.puntang],
+  [shots.rutex],
+  [shots.odeon, shots.whitewave],
 ]
 
 export const about = {
@@ -37,12 +37,10 @@ export const about = {
     ['Asisten Praktikum', 'Pemrograman Berbasis Web 1', 'Feb – Mei 2025'],
     ['Asisten Praktikum', 'Implementasi Algoritma', 'Okt 2024 – Feb 2025'],
   ],
-  recentWorks: [shots.rutex, shots.odeon, shots.puntang, shots.wayange, shots.whitewave],
 }
 
 // Section "Process" dipakai untuk daftar Hak Kekayaan Intelektual (HKI).
 export const process = {
-  photo: shots.rutex,
   steps: [
     {
       title: 'Website Rute-X V2',
@@ -125,7 +123,6 @@ export const testimonials = {
 }
 
 export const faq = {
-  photo: shots.wayange,
   tags: ['Laravel', 'Django', 'MySQL'],
   items: [
     ['Apa fokus keahlian Anda?', 'Pengembangan backend web, terutama dengan Laravel, Django, MySQL, dan PostgreSQL.'],

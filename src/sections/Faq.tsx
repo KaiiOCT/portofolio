@@ -12,7 +12,6 @@ export default function Faq() {
           <Badge>FAQ</Badge>
           <h2 className="h-xxl">Tanya Jawab</h2>
           <p className="body-xl">Jawaban singkat tentang pendidikan, pengalaman, dan keahlian saya.</p>
-          <img className="photo photo--wide" src={faq.photo} alt="Tampilan website Wayange" loading="lazy" />
           <Tags items={faq.tags} />
           <hr />
           <div className="btn-row">
