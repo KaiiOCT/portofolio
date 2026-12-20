@@ -1,19 +1,20 @@
 import {
-  AppWindow, ArrowLeftRight, Box, Command, Crop, Image, Megaphone, Package, Palette,
-  PanelsTopLeft, PenLine, Presentation, Puzzle, Search, Shapes, Zap, type LucideIcon,
+  Bot, Braces, Code, Database, FileSearch, Layers, ListFilter, Map, MessageSquare,
+  Plug, ScanSearch, Sparkles, Table, TrendingUp, Wrench, type LucideIcon,
 } from 'lucide-react'
 import { Badge, GlowButton, Marquee, Panel, Tags } from '../components/ui'
 import { contact, services } from '../data'
 
-const cardIcons = [Crop, Command, Box, AppWindow]
+const cardIcons = [Code, Layers, Database, Plug, Wrench]
 
+// Pita berisi kemampuan dari pengalaman proyek di CV.
 const row1: [LucideIcon, string][] = [
-  [Presentation, 'REST API'], [PenLine, 'CRUD'], [Image, 'Search & Filter'],
-  [ArrowLeftRight, 'Midtrans'], [Package, 'Gemini API'], [Palette, 'RAG'],
+  [Sparkles, 'Gemini Embedding'], [Bot, 'RAG'], [Braces, 'Vector Embedding'],
+  [ScanSearch, 'Semantic Search'], [FileSearch, 'JSON Extraction'], [Database, 'pgvector'],
 ]
 const row2: [LucideIcon, string][] = [
-  [Zap, 'pgvector'], [PanelsTopLeft, 'Semantic Search'], [Megaphone, 'Git'],
-  [Shapes, 'GitHub'], [Search, 'VS Code'], [Puzzle, 'IntelliJ IDEA'],
+  [MessageSquare, 'Chatbot LLM'], [Table, 'Pengelolaan Data'], [ListFilter, 'Search & Filter'],
+  [TrendingUp, 'Laporan Pendapatan'], [Map, 'Rekomendasi Destinasi'], [Code, 'Itinerary Wisata'],
 ]
 
 const Pills = ({ items }: { items: [LucideIcon, string][] }) =>
@@ -26,19 +27,14 @@ const Pills = ({ items }: { items: [LucideIcon, string][] }) =>
 export default function Services() {
   return (
     <Panel id="services">
-      <div className="split">
-        <div className="stack">
-          <Badge>Keahlian</Badge>
-          <h2 className="h-xxl">Keahlian</h2>
-          <p className="body-xl">Bahasa pemrograman, framework, dan database yang saya pakai untuk membangun backend website.</p>
-          <Tags items={services.tags} />
-          <hr />
-          <div className="btn-row">
-            <GlowButton href={contact.bookingUrl}>Hubungi Saya</GlowButton>
-            <GlowButton href="#projects">Lihat Proyek</GlowButton>
-          </div>
+      <div className="stack stack--head">
+        <Badge>Keahlian</Badge>
+        <h2 className="h-xxl">Keahlian</h2>
+        <p className="body-xl">Bahasa pemrograman, framework, dan database yang saya pakai untuk membangun backend website.</p>
+        <div className="btn-row">
+          <GlowButton href={contact.bookingUrl}>Hubungi Saya</GlowButton>
+          <GlowButton href="#projects">Lihat Proyek</GlowButton>
         </div>
-        <img className="photo" src={services.photo} alt="Foto Faris Rizky Ramadhan" loading="lazy" />
       </div>
 
       <div className="grid-2">
@@ -49,6 +45,7 @@ export default function Services() {
               <h3 className="service__title">
                 <Icon size={22} strokeWidth={1.5} /> {c.title}
               </h3>
+              <Tags items={c.items} />
               <hr />
               <p className="body">{c.text}</p>
             </article>

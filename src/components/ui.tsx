@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 export function GlowButton({ href, children }: { href: string; children: ReactNode }) {
@@ -48,14 +48,40 @@ export function Panel({ id, children, className = '' }: { id?: string; children:
   )
 }
 
-/** Infinite horizontal loop: content is rendered twice and shifted by -50%. */
+/**
+ * Infinite horizontal loop: two identical groups shifted by -50%.
+ * Each group repeats the content until it is wider than the marquee, otherwise a gap shows on wide screens.
+ */
 export function Marquee({ children, reverse = false, speed = 40 }: { children: ReactNode; reverse?: boolean; speed?: number }) {
+  const box = useRef<HTMLDivElement>(null)
+  const copiesRef = useRef(1)
+  const [copies, setCopies] = useState(1)
+
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = box.current
+      const group = el?.querySelector<HTMLElement>('.marquee__group')
+      if (!el || !group) return
+      const single = group.offsetWidth / copiesRef.current
+      const n = Math.max(1, Math.ceil(el.offsetWidth / single))
+      if (n !== copiesRef.current) {
+        copiesRef.current = n
+        setCopies(n)
+      }
+    }
+    fit()
+    addEventListener('resize', fit)
+    return () => removeEventListener('resize', fit)
+  }, [])
+
+  const content = Array.from({ length: copies }, (_, i) => <Fragment key={i}>{children}</Fragment>)
   return (
-    <div className="marquee">
-      <div className="marquee__track" style={{ animationDuration: `${speed}s`, animationDirection: reverse ? 'reverse' : 'normal' }}>
-        <div className="marquee__group">{children}</div>
+    <div className="marquee" ref={box}>
+      {/* duration scales with copies so the scroll speed stays the same */}
+      <div className="marquee__track" style={{ animationDuration: `${speed * copies}s`, animationDirection: reverse ? 'reverse' : 'normal' }}>
+        <div className="marquee__group">{content}</div>
         <div className="marquee__group" aria-hidden>
-          {children}
+          {content}
         </div>
       </div>
     </div>

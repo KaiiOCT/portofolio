@@ -10,8 +10,8 @@ export const logo = '/logo.svg'
 
 export const nav = [
   { label: 'Tentang', href: '#about-me' },
-  { label: 'Keahlian', href: '#services' },
   { label: 'Proyek', href: '#testimonials' },
+  { label: 'Keahlian', href: '#services' },
   { label: 'Kontak', href: '#contact' },
 ]
 
@@ -34,7 +34,7 @@ export const about = {
     ['Backend Developer Intern', 'CoE Smart Tourism and Hospitality', 'Agu 2025 – Jul 2026'],
     ['Asisten Praktikum', 'Pengembangan Aplikasi Berbasis Web', 'Okt 2025 – Jan 2026'],
     ['Asisten Praktikum', 'Sistem Basis Data 2', 'Okt 2025 – Jan 2026'],
-    ['Asisten Praktikum', 'Pemrograman Berbasis Web 1', 'Feb – Mei 2025'],
+    ['Asisten Praktikum', 'Pemrograman Berbasis Web 1', 'Feb 2025 – Mei 2025'],
     ['Asisten Praktikum', 'Implementasi Algoritma', 'Okt 2024 – Feb 2025'],
   ],
 }
@@ -58,31 +58,37 @@ export const process = {
 }
 
 export const services = {
-  photo: '/images/faris.webp',
-  tags: ['PHP', 'Python', 'Java', 'Laravel', 'Django', 'MySQL', 'PostgreSQL'],
   cards: [
     {
-      title: 'Backend Web',
-      text: 'Membangun backend website dengan Laravel dan Django: pengelolaan data (CRUD), fitur search dan filter, serta laporan seperti pendapatan bulanan.',
+      title: 'Bahasa Pemrograman',
+      items: ['PHP', 'Python', 'Java'],
+      text: 'PHP dan Python untuk backend web, Java untuk algoritma saat menjadi asisten praktikum Implementasi Algoritma.',
+    },
+    {
+      title: 'Framework',
+      items: ['Laravel', 'Django'],
+      text: 'Laravel dan Django untuk membangun fitur pengelolaan data, search, filter, dan laporan.',
     },
     {
       title: 'Database',
-      text: 'Merancang dan menulis query di MySQL dan PostgreSQL, termasuk pgvector untuk pencarian berbasis vector embedding.',
+      items: ['MySQL', 'PostgreSQL'],
+      text: 'Menulis query MySQL dan memakai PostgreSQL pgvector untuk semantic search di proyek RuteX.',
     },
     {
-      title: 'Integrasi AI (LLM)',
-      text: 'Mengintegrasikan Gemini API untuk chatbot, menerapkan RAG, semantic search, dan JSON extraction untuk mengubah prompt user menjadi data terstruktur.',
+      title: 'Integrasi Pihak Ketiga',
+      items: ['Midtrans', 'Gemini API'],
+      text: 'Midtrans untuk pembayaran di aplikasi laundry White Wave, dan Gemini API untuk chatbot rekomendasi wisata di RuteX.',
     },
     {
-      title: 'Integrasi Pembayaran',
-      text: 'Mengintegrasikan payment gateway Midtrans ke dalam aplikasi web untuk proses pembayaran pelanggan.',
+      title: 'Perangkat Lunak Pengembangan',
+      items: ['Git', 'GitHub', 'Visual Studio Code', 'IntelliJ IDEA'],
+      text: 'Tools yang saya pakai sehari-hari untuk menulis kode dan mengelola versi.',
     },
   ],
 }
 
 // Section "Testimonials" dipakai untuk detail proyek.
 export const testimonials = {
-  photo: shots.odeon,
   reviews: [
     {
       name: 'RuteX',
@@ -114,11 +120,6 @@ export const testimonials = {
       avatar: shots.wayange,
       quote: 'Website eksplorasi wayang Indonesia: pengelolaan data wayang serta fitur search dan filter wayang.',
     },
-  ],
-  stats: [
-    ['3.95', 'IPK dari 4.00, Telkom University.'],
-    ['3', 'Hak Cipta Program Komputer.'],
-    ['4', 'Mata kuliah sebagai asisten praktikum.'],
   ],
 }
 

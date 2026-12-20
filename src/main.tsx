@@ -19,8 +19,8 @@ createRoot(document.getElementById('root')!).render(
       <Gallery />
       <About />
       <Process />
-      <Services />
       <Testimonials />
+      <Services />
       <Faq />
     </main>
     <Footer />
